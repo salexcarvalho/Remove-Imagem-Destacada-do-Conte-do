@@ -1,15 +1,14 @@
-# Bloqueador de Atualizações de Plugins com Interface
+# Remove Imagem Destacada do Conteúdo
 
-Este plugin para WordPress permite bloquear atualizações de plugins específicos através de uma interface administrativa simples. Com ele, administradores podem escolher quais plugins não deverão receber atualizações automáticas, evitando alterações indesejadas ou conflitos.
+Este plugin para WordPress remove a primeira ocorrência da imagem destacada dentro do conteúdo do post. É especialmente útil quando o tema exibe automaticamente a imagem destacada e você deseja evitar a duplicação da imagem na área de conteúdo.
 
 ---
 
 ## Recursos
 
-- **Interface Administrativa:** Adiciona uma página no menu "Configurações" para gerenciar os plugins que terão suas atualizações bloqueadas.
-- **Listagem de Plugins:** Exibe todos os plugins instalados, permitindo selecionar facilmente quais serão bloqueados.
-- **Integração com o WordPress:** Utiliza funções nativas para registrar configurações e filtrar atualizações.
-- **Segurança:** Evita acesso direto aos arquivos do plugin.
+- **Remoção Automática:** Remove a primeira instância da imagem destacada presente no conteúdo do post.
+- **Compatibilidade:** Funciona apenas em posts individuais (singular), garantindo que outros tipos de conteúdo não sejam afetados.
+- **Integração com WordPress:** Utiliza os hooks e funções nativas do WordPress para identificar e remover a imagem.
 
 ---
 
@@ -19,41 +18,33 @@ Este plugin para WordPress permite bloquear atualizações de plugins específic
    - Copie a pasta do plugin para o diretório `/wp-content/plugins/` do seu site WordPress.
 
 2. **Ativação:**  
-   - Acesse o painel administrativo do WordPress.
-   - Vá em **Plugins > Plugins Instalados** e ative o plugin "Bloqueador de Atualizações de Plugins com Interface".
-
-3. **Configuração:**  
-   - Após ativar, acesse o menu **Bloquear Atualizações** (localizado em "Configurações").
-   - Marque os plugins que deseja bloquear e salve as alterações.
+   - No painel administrativo do WordPress, acesse **Plugins > Plugins Instalados** e ative o plugin "Remove Imagem Destacada do Conteúdo".
 
 ---
 
 ## Como Funciona
 
-- **Registro da Página de Configurações:**  
-  O plugin adiciona uma nova página no menu de configurações do WordPress, onde são listados todos os plugins instalados.
-  
-- **Listagem de Plugins:**  
-  Utiliza a função `get_plugins()` para carregar a lista de plugins disponíveis.
+- **Detecção da Imagem Destacada:**  
+  O plugin utiliza a função `get_post_thumbnail_id()` para obter o ID da imagem destacada do post e, em seguida, recupera a URL completa da imagem.
 
-- **Armazenamento das Configurações:**  
-  As opções selecionadas são salvas no banco de dados por meio da função `register_setting`.
+- **Remoção da Primeira Ocorrência:**  
+  Com base na URL, é gerado um padrão de busca que identifica a tag `<img>` correspondente no conteúdo. A função `preg_replace()` remove apenas a primeira ocorrência encontrada.
 
-- **Filtro de Atualizações:**  
-  O filtro `site_transient_update_plugins` intercepta as atualizações disponíveis e remove os plugins marcados, impedindo que sejam atualizados automaticamente.
+- **Aplicação Condicional:**  
+  A remoção é aplicada apenas em posts individuais, dentro do loop principal e quando a consulta é a principal (main query).
 
 ---
 
 ## Requisitos
 
 - WordPress 4.0 ou superior.
-- Permissões administrativas para acessar e modificar as configurações.
+- Plugin ativo apenas em posts (post type 'post').
 
 ---
 
 ## Contribuições
 
-Contribuições são bem-vindas! Se desejar melhorar o plugin:
+Contribuições são bem-vindas! Caso deseje melhorar o plugin:
 - Envie pull requests.
 - Reporte issues no repositório.
 
@@ -69,4 +60,4 @@ Distribuído sob a licença GPL. Consulte o arquivo de licença para mais detalh
 
 **Sergio Alexandre de Carvalho**
 
-Desenvolvido para oferecer maior controle sobre as atualizações de plugins, permitindo que os administradores mantenham o ambiente WordPress de acordo com suas necessidades.
+Plugin desenvolvido para melhorar a apresentação de posts, removendo a duplicação da imagem destacada no conteúdo.
