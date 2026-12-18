@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Remove Imagem Destacada do Conteúdo
- * Plugin URI:        https://github.com/salexcarvalho/Remove-Imagem-Destacada-do-Conte-do
+ * Plugin URI:        https://github.com/salexcarvalho/remove-featured-image-from-content
  * Description:       Removes the first occurrence of the featured image from inside the post content, avoiding duplicated images when the theme already shows it.
  * Version:           1.0
  * Requires at least: 5.0
